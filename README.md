@@ -5,61 +5,36 @@
 ### Схема графа (ASCII-діаграма)
 
 ```text
-               +-------------+
-               |    User     |
-               |             |
-               | userId      |
-               | gender      |
-               | age         |
-               | occupation  |
-               +-------------+
-                      |
-                      | [:RATED]
-                      | rating, timestamp
-                      v
-               +-------------+
-               |    Movie    |
-               |             |
-               | movieId     |
-               | title       |
-               | year        |
-               +-------------+
-                      ^
-                      | [:HAS_GENRE]
-                      |
-               +-------------+
-               |    Genre    |
-               |             |
-               | name        |
-               +-------------+
++-----------------------+
+|         :User         |
++-----------------------+
+| userId : Integer (UQ) |
+| gender : String       |
+| age    : Integer      |
+| occupation: Integer   |
++-----------------------+
+            |
+            | [:RATED { rating, timestamp }]
+            v
++-----------------------+
+|        :Movie         |
++-----------------------+
+| movieId : Integer(UQ) |
+| title   : String      |
+| year    : Integer     |
++-----------------------+
+            |
+            | [:HAS_GENRE]
+            v
++-----------------------+
+|        :Genre         |
++-----------------------+
+| name : String (UQ)    |
++-----------------------+
 ```
+Скриншот із вкладки **Graph** у Neo4j Browser після виконання `CALL db.schema.visualization();`):
 
 
-
-### Схема графа 
-
- ASCII-діаграму та її скриншот із вкладки **Graph** у Neo4j Browser після виконання `CALL db.schema.visualization();`):
-
-```text
-+-----------------------+                      +-----------------------+
-|         :User         |                      |        :Movie         |
-+-----------------------+                      +-----------------------+
-| userId : Integer (UQ) |---[:RATED {        | movieId : Integer(UQ)|
-| gender : String       |    rating : Integer, | title   : String      |
-| age    : Integer      |    timestamp: Int    |                       |
-| occupation: Integer   |   }]---------------->|                       |
-+-----------------------+                      +-----------------------+
-                                                           |
-                                                      [:HAS_GENRE]
-                                                           |
-                                                           v
-                                               +-----------------------+
-                                               |        :Genre         |
-                                               +-----------------------+
-                                               | name : String (UQ)    |
-                                               +-----------------------+
-
-```
 ![Screenshot](screenshots/schema.png)
 
 
