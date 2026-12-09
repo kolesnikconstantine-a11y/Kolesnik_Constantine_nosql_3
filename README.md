@@ -34,6 +34,36 @@
                +-------------+
 ```
 
+
+
+### Схема графа 
+
+ ASCII-діаграму та її скриншот із вкладки **Graph** у Neo4j Browser після виконання `CALL db.schema.visualization();`):
+
+```text
++-----------------------+                      +-----------------------+
+|         :User         |                      |        :Movie         |
++-----------------------+                      +-----------------------+
+| userId : Integer (UQ) |---[:RATED {        | movieId : Integer(UQ)|
+| gender : String       |    rating : Integer, | title   : String      |
+| age    : Integer      |    timestamp: Int    |                       |
+| occupation: Integer   |   }]---------------->|                       |
++-----------------------+                      +-----------------------+
+                                                           |
+                                                      [:HAS_GENRE]
+                                                           |
+                                                           v
+                                               +-----------------------+
+                                               |        :Genre         |
+                                               +-----------------------+
+                                               | name : String (UQ)    |
+                                               +-----------------------+
+
+```
+![Screenshot](screenshots/schema.png)
+
+
+
 ### Відповіді на обов'язкові питання
 
 #### 1. Які сутності стали вузлами, а які — ребрами? Чому?
@@ -227,26 +257,3 @@ LIMIT 10;
 
 
   ---
-
-### Схема графа (для розділу «Вимоги до README»)
-
-Можеш вставити цю ASCII-діаграму безпосередньо у `README.md` (або доповнити її скриншотом вкладки **Schema** у Neo4j Browser після виконання `CALL db.schema.visualization();`):
-
-```text
-+-----------------------+                      +-----------------------+
-|         :User         |                      |        :Movie         |
-+-----------------------+                      +-----------------------+
-| userId : Integer (UQ) |---[:RATED {        | movieId : Integer(UQ)|
-| gender : String       |    rating : Integer, | title   : String      |
-| age    : Integer      |    timestamp: Int    |                       |
-| occupation: Integer   |   }]---------------->|                       |
-+-----------------------+                      +-----------------------+
-                                                           |
-                                                      [:HAS_GENRE]
-                                                           |
-                                                           v
-                                               +-----------------------+
-                                               |        :Genre         |
-                                               +-----------------------+
-                                               | name : String (UQ)    |
-                                               +-----------------------+
