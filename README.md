@@ -87,7 +87,7 @@
 5. **Виконайте Cypher-скрипти у Neo4j Browser (або через `cypher-shell`):**
    - Створення обмежень/індексів і завантаження даних у граф: `queries/part2_load.cypher`
    - Виконання аналітичних запитів: `queries/part3.cypher`
-   - Виявлення супервузлів: `queries/part4.cypher`
+   - Виявлення супервузлів: `queries/part4_supernodes.cypher`
 
 ---
 
