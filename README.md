@@ -32,11 +32,9 @@
 | name : String (UQ)    |
 +-----------------------+
 ```
-Скриншот із вкладки **Graph** у Neo4j Browser після виконання `CALL db.schema.visualization();`):
-
+Скріншот із вкладки **Graph** у Neo4j Browser після виконання `CALL db.schema.visualization();`):
 
 ![Screenshot](screenshots/schema.png)
-
 
 
 ### Відповіді на обов'язкові питання
