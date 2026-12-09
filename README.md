@@ -1,4 +1,3 @@
-```markdown
 # MovieLens Knowledge Graph Recommendation Engine
 
 ## Частина 1 — Проєктування схеми
@@ -110,4 +109,3 @@
 
 
 
-```
