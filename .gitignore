@@ -1,1 +1,23 @@
+# Сирі файли датасету MovieLens та завантажені дані
+ml-1m/
+ml-1m.zip
 *.dat
+*.csv
+*.tsv
+*.parquet
+
+# Секрети та змінні середовища
+.env
+.env.*
+
+# Python (якщо використовуєш допоміжні скрипти)
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Системні файли та налаштування редакторів
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
