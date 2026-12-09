@@ -1,25 +1,32 @@
-# Сирі файли датасету MovieLens та завантажені дані
+# Сирі файли датасету MovieLens та згенеровані дані
 ml-1m/
 ml-1m.zip
 *.dat
 *.csv
 *.tsv
 *.parquet
-
 import/
 
-# Секрети та змінні середовища
+# Дані, логи та бекапи Docker / Neo4j
+data/
+logs/
+plugins/
+backups/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Середовище та секрети
 .env
 .env.*
 
-# Python (якщо використовуєш допоміжні скрипти)
-__pycache__/
-*.py[cod]
-.venv/
-venv/
-
-# Системні файли та налаштування редакторів
+# IDE та системні файли
+.vscode/
+.idea/
 .DS_Store
 Thumbs.db
-.idea/
-.vscode/
