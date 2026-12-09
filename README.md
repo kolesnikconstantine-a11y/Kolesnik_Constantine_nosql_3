@@ -65,6 +65,32 @@
 
 ---
 
+## Як запустити проєкт
+
+Оскільки сирі файли датасету виключені з репозиторію через `.gitignore`, перед імпортом у [Neo4j](https://neo4j.com/) підготуйте їх локально:
+
+1. **Завантажте архів:** скачайте [ml-1m.zip](https://files.grouplens.org/datasets/movielens/ml-1m.zip) зі сторінки [MovieLens 1M Dataset](https://grouplens.org/datasets/movielens/1m/).
+2. **Куди покласти файли:** розпакуйте архів і скопіюйте три файли — `movies.dat`, `ratings.dat` та `users.dat` — **безпосередньо в кореневу папку проєкту** (поруч із файлом `convert.py`).
+3. **Запустіть конвертацію в CSV:** у терміналі в корені проєкту виконайте:
+   ```bash
+   mkdir -p import
+   python convert.py
+   ```
+Скрипт прочитає `.dat` із кореня проєкту та створить `movies.csv`, `ratings.csv` і `users.csv` у папці `import/` (яка примонтована до контейнера Neo4j).
+
+4. **Запустіть Neo4j через Docker Compose:**
+   ```bash
+   docker-compose up -d
+   ```
+Після старту відкрийте [Neo4j Browser](http://localhost:7474) (файли будуть доступні за шляхами `file:///movies.csv`, `file:///ratings.csv`, `file:///users.csv`).
+
+5. **Виконайте Cypher-скрипти у Neo4j Browser (або через `cypher-shell`):**
+   - Створення обмежень/індексів і завантаження даних у граф: `queries/part2_load.cypher`
+   - Виконання аналітичних запитів: `queries/part3.cypher`
+   - Виявлення супервузлів: `queries/part4.cypher`
+
+---
+
 ## Частина 2 — Завантаження даних (`queries/part2_load.cypher`)
 
 ### 1. Завантаження вузлів (`User`, `Movie`, `Genre`)
