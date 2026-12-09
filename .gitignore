@@ -6,6 +6,8 @@ ml-1m.zip
 *.tsv
 *.parquet
 
+import/
+
 # Секрети та змінні середовища
 .env
 .env.*
